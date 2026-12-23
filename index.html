@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenline Pitch Club — Book 5v5, 7v7 &amp; 11v11 Soccer Pitches</title>
+  <meta name="description" content="Reserve manicured 5-a-side, 7-a-side, and full 11v11 soccer pitches online. View real-time hourly availability, add match gear or a referee, and reschedule effortlessly." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23145339'/%3E%3Crect x='5' y='7' width='22' height='18' rx='2' fill='none' stroke='white' stroke-width='2'/%3E%3Cline x1='16' y1='7' x2='16' y2='25' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#book" class="brand" id="brand-logo" aria-label="Greenline Pitch Club home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="12" y1="4" x2="12" y2="20" />
+            <circle cx="12" cy="12" r="2.75" />
+          </svg>
+        </span>
+        <span>Greenline<span class="brand-sub"> Pitch Club</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" id="nav-book" data-view="book">
+          Book a Pitch
+        </button>
+        <button type="button" class="nav-btn" id="nav-bookings" data-view="bookings">
+          My Bookings
+          <span class="nav-count" id="my-bookings-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-admin" data-view="admin">
+          Admin
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="header-hours">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open daily 08:00–23:00
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         VIEW 1: BOOK A PITCH
+         ================================================================ -->
+    <section id="view-book" class="view view-enter" aria-labelledby="hero-heading">
+      <!-- Hero -->
+      <div class="container hero">
+        <div class="hero-frame">
+          <img src="assets/hero.jpg" alt="Sunlit artificial turf soccer pitch beside a minimalist concrete and timber clubhouse pavilion" class="hero-image" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-copy">
+              <h1 id="hero-heading" class="hero-title">Architectural turf, ready on the hour.</h1>
+              <p class="hero-lead">
+                Four floodlit 5v5, 7v7, and full 11v11 pitches with instant slot confirmation, match-day gear, and effortless rescheduling.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="hero-cta-book">
+                Check availability
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="hero-cta-pitches">
+                Explore pitches
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts-bar" aria-label="Club overview">
+          <div class="fact-item">
+            <div class="fact-label">Opening Hours</div>
+            <div class="fact-value tabular">08:00 – 23:00 Daily</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Peak Lighting</div>
+            <div class="fact-value tabular">From 18:00 onward</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Formats</div>
+            <div class="fact-value">5v5 · 7v7 · 11v11</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Cancellation</div>
+            <div class="fact-value">Free up to 24 hrs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pitch Catalog -->
+      <section class="container section" id="pitches-section" aria-labelledby="pitches-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">The Grounds</p>
+            <h2 id="pitches-heading" class="section-title">Choose your surface</h2>
+            <p class="section-desc">
+              Every field is brushed daily and outfitted with low-glare LED floodlights, changing rooms, and chilled water stations.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter pitches by format">
+            <button type="button" class="chip is-active" id="filter-all" data-format="all">All pitches</button>
+            <button type="button" class="chip" id="filter-5v5" data-format="5v5">5v5</button>
+            <button type="button" class="chip" id="filter-7v7" data-format="7v7">7v7</button>
+            <button type="button" class="chip" id="filter-11v11" data-format="11v11">11v11</button>
+            <button type="button" class="chip" id="filter-covered" data-format="covered">Covered</button>
+          </div>
+        </div>
+
+        <div class="pitch-grid" id="pitch-catalog-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- Live Booking Studio -->
+      <section class="container section" id="booking-studio" aria-labelledby="studio-heading">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Live Schedule</p>
+            <h2 id="studio-heading" class="section-title">Reserve a time slot</h2>
+            <p class="section-desc">
+              Select a pitch, date, and one or more consecutive hourly slots. Availability updates immediately across the club calendar.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <div class="studio-main">
+            <!-- Step 1: Pitch, Date & Slots -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="step-label">
+                  <span class="step-num">1</span>
+                  <h3 class="panel-title">Pitch &amp; time slot</h3>
+                </div>
+                <span class="panel-hint" id="selected-date-readout"></span>
+              </div>
+
+              <div class="pitch-tabs" id="studio-pitch-tabs" role="tablist" aria-label="Select pitch for calendar">
+                <!-- Rendered by app.js -->
+              </div>
+
+              <div class="date-strip-wrap">
+                <div class="date-strip" id="studio-date-strip" role="group" aria-label="Quick date selector">
+                  <!-- Rendered by app.js -->
+                </div>
+                <label for="studio-date-input" class="sr-only">Choose custom date</label>
+                <input type="date" id="studio-date-input" class="date-input-inline" />
+              </div>
+
+              <div class="slot-legend" aria-label="Slot status legend">
+                <span class="legend-item"><span class="legend-swatch"></span> Standard</span>
+                <span class="legend-item"><span class="legend-swatch is-peak"></span> Peak (18:00+)</span>
+                <span class="legend-item"><span class="legend-swatch is-selected"></span> Selected</span>
+                <span class="legend-item"><span class="legend-swatch is-booked"></span> Booked</span>
+                <span class="legend-item"><span class="legend-swatch is-blocked"></span> Blocked</span>
+              </div>
+
+              <div class="slots-grid" id="studio-slots-grid" role="group" aria-label="Hourly time slots">
+                <!-- Rendered by app.js -->
+              </div>
+
+              <div id="slot-selection-note" class="selection-note hidden"></div>
+            </div>
+
+            <!-- Step 2: Match Add-ons -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="step-label">
+                  <span class="step-num">2</span>
+                  <h3 class="panel-title">Match-day add-ons</h3>
+                </div>
+                <span class="panel-hint">Optional equipment &amp; officiating</span>
+              </div>
+
+              <div class="addons-grid" id="studio-addons-grid">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
+
+            <!-- Step 3: Player & Booking Details -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="step-label">
+                  <span class="step-num">3</span>
+                  <h3 class="panel-title">Organizer details</h3>
+                </div>
+                <span class="panel-hint">Confirmation code issued instantly</span>
+              </div>
+
+              <form id="booking-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cust-name">Full name *</label>
+                    <input type="text" id="cust-name" class="input" placeholder="e.g. Arben Hoxha" required />
+                  </div>
+                  <div class="field">
+                    <label for="cust-phone">Phone number *</label>
+                    <input type="tel" id="cust-phone" class="input" placeholder="+355 69 000 0000" required />
+                  </div>
+                  <div class="field">
+                    <label for="cust-email">Email address *</label>
+                    <input type="email" id="cust-email" class="input" placeholder="you@example.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="cust-team">Team name (optional)</label>
+                    <input type="text" id="cust-team" class="input" placeholder="e.g. Sunday Rovers" />
+                  </div>
+                  <div class="field field-full">
+                    <label>Payment method</label>
+                    <div class="payment-options" role="radiogroup" aria-label="Payment method">
+                      <button type="button" class="pay-option is-active" id="pay-venue" data-payment="venue">
+                        Pay at venue
+                        <small>Cash or contactless at desk</small>
+                      </button>
+                      <button type="button" class="pay-option" id="pay-card" data-payment="card_arrival">
+                        Reserve with card
+                        <small>Held until check-in</small>
+                      </button>
+                      <button type="button" class="pay-option" id="pay-online" data-payment="online">
+                        Mark paid (demo)
+                        <small>Instant receipt simulation</small>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="field field-full">
+                    <label for="cust-notes">Special notes (optional)</label>
+                    <textarea id="cust-notes" class="textarea" placeholder="Arrival details, size preferences for gloves, or tournament requests..."></textarea>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Sticky Summary Card -->
+          <aside class="summary-card" id="booking-summary-card" aria-label="Booking summary">
+            <!-- Rendered by app.js -->
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: MY BOOKINGS
+         ================================================================ -->
+    <section id="view-bookings" class="view hidden" aria-labelledby="bookings-heading">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Manage Reservations</p>
+            <h1 id="bookings-heading" class="section-title">My Bookings</h1>
+            <p class="section-desc">
+              Look up any reservation by confirmation code or email to view match add-ons, reschedule to another open slot, or cancel.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter bookings by status">
+            <button type="button" class="chip is-active" id="bk-filter-all" data-bk-filter="all">All</button>
+            <button type="button" class="chip" id="bk-filter-confirmed" data-bk-filter="confirmed">Confirmed</button>
+            <button type="button" class="chip" id="bk-filter-cancelled" data-bk-filter="cancelled">Cancelled</button>
+          </div>
+        </div>
+
+        <form class="lookup-bar" id="lookup-form">
+          <label for="lookup-input" class="sr-only">Search by confirmation code, name, or email</label>
+          <input type="search" id="lookup-input" class="input" placeholder="Search confirmation code (e.g. GL-4821), email, or team name..." />
+          <button type="submit" class="btn btn-primary" id="lookup-submit">Find booking</button>
+          <button type="button" class="btn btn-secondary" id="lookup-clear">Show mine</button>
+        </form>
+
+        <div class="bookings-list" id="my-bookings-list">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: ADMIN CONSOLE
+         ================================================================ -->
+    <section id="view-admin" class="view hidden" aria-labelledby="admin-heading">
+      <div class="container section">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Club Operations</p>
+            <h1 id="admin-heading" class="section-title">Admin Console</h1>
+            <p class="section-desc">
+              Block maintenance slots, inspect bookings across every field, and adjust hourly base or peak pricing in real time.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="admin-add-pitch-btn">
+              + Add pitch
+            </button>
+            <button type="button" class="btn btn-secondary" id="admin-reset-demo-btn">
+              Reset demo data
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="admin-kpi-grid">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Admin sections">
+          <button type="button" class="tab-btn is-active" id="admin-tab-schedule" data-admin-tab="schedule" role="tab">
+            Schedule &amp; Block Slots
+          </button>
+          <button type="button" class="tab-btn" id="admin-tab-pitches" data-admin-tab="pitches" role="tab">
+            Pitches &amp; Pricing
+          </button>
+          <button type="button" class="tab-btn" id="admin-tab-ledger" data-admin-tab="ledger" role="tab">
+            All Bookings
+          </button>
+        </div>
+
+        <!-- Admin Tab 1: Schedule Matrix -->
+        <div id="admin-panel-schedule">
+          <div class="panel-head" style="margin-bottom:14px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <label for="admin-schedule-date" style="font-size:13.5px; font-weight:600;">Viewing date:</label>
+              <input type="date" id="admin-schedule-date" class="date-input-inline" />
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-today-btn">Today</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="admin-tomorrow-btn">Tomorrow</button>
+            </div>
+            <span class="panel-hint">Click any empty cell to block it, blocked to unblock, or booked to inspect.</span>
+          </div>
+
+          <div class="matrix-wrap" id="admin-matrix-wrap">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Pitches & Pricing -->
+        <div id="admin-panel-pitches" class="hidden">
+          <div class="admin-pitch-list" id="admin-pitches-list">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: All Bookings Ledger -->
+        <div id="admin-panel-ledger" class="hidden">
+          <div class="lookup-bar" style="margin-bottom:16px;">
+            <label for="admin-ledger-search" class="sr-only">Filter all bookings</label>
+            <input type="search" id="admin-ledger-search" class="input" placeholder="Filter by code, customer, pitch, or team..." />
+            <label for="admin-ledger-status" class="sr-only">Filter by booking status</label>
+            <select id="admin-ledger-status" class="select" style="width:auto; min-width:160px;">
+              <option value="all">All statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="admin-ledger-wrap">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Greenline Pitch Club</strong> · Urban Turf Grounds · Open daily 08:00–23:00
+      </div>
+      <div class="footer-links">
+        <button type="button" data-view="book">Book a pitch</button>
+        <button type="button" data-view="bookings">My bookings</button>
+        <button type="button" data-view="admin">Admin console</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Portal -->
+  <div id="modal-root"></div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
